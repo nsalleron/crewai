@@ -1,0 +1,37 @@
+# Secrets / environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Conda
+.conda/
+
+# CrewAI memory / storage & training artifacts
+db/
+*.pkl
+memory/
+.crewai/
+
+# Generated outputs
+optimization_results.md
+workforce_analysis.md
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

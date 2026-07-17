@@ -1,0 +1,12 @@
+name: crewai_salary_optimization
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - crewai[tools]>=1.2.1
+      - pandas>=2.0
+      - python-dotenv>=1.0
+      # Install this project (editable) so the console scripts are available:
+      - -e .

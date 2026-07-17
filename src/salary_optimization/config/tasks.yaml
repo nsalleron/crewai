@@ -1,0 +1,61 @@
+analysis_task:
+  description: >
+    Analyze the current workforce distribution using ONLY the provided data.
+
+    Workforce summary:
+    {workforce_summary}
+
+    Requirements:
+    - Locations: use ONLY these values -> {locations}
+    - Salary distribution by ACTUAL location and job function
+    - Current geographic distribution IN THE PROVIDED DATA
+    - Current job function distribution IN THE PROVIDED DATA
+    - Identify any immediate outliers or imbalances
+    - DO NOT invent locations, jobs, or employees outside the provided data
+  expected_output: >
+    A comprehensive report on current workforce metrics and distributions,
+    using ONLY the provided locations and data.
+  agent: data_analyst
+
+cost_reduction_task:
+  description: >
+    Develop a proposal to reduce salary costs by {target_savings} while:
+    - Minimizing layoffs (max headcount reduction: {max_headcount_reduction})
+    - Considering salary adjustments
+    - Identifying potential role consolidations
+    - Respecting protected locations: {protected_locations}
+    - Preserving critical roles: {critical_roles}
+    Provide specific recommendations with justifications.
+  expected_output: >
+    A detailed cost reduction plan with specific actions and expected savings.
+  agent: cost_optimizer
+  context:
+    - analysis_task
+
+geo_balance_task:
+  description: >
+    Review the cost reduction proposal and ensure it:
+    - Maintains minimum presence in each location
+    - Doesn't disproportionately impact any single region
+    - Considers local labor market conditions
+    - Respects protected locations: {protected_locations}
+    Provide modifications if needed.
+  expected_output: >
+    An approved or modified cost reduction plan that maintains geographic balance.
+  agent: geo_specialist
+  context:
+    - cost_reduction_task
+
+role_balance_task:
+  description: >
+    Review the cost reduction proposal and ensure it:
+    - Maintains critical functions in each location: {critical_roles}
+    - Preserves necessary skill sets
+    - Doesn't create single points of failure
+    Provide modifications if needed.
+  expected_output: >
+    An approved or modified cost reduction plan that maintains job function balance.
+  agent: role_specialist
+  context:
+    - geo_balance_task
+  output_file: optimization_results.md
